@@ -3,7 +3,7 @@ public:
     string multiply(string num1, string num2) {
         int n = num1.length();
         int m = num2.length();
-        //reverse for simlicity 
+        //reverse for simplicity 
 
         reverse(num1.begin(),num1.end());
         reverse(num2.begin(),num2.end());
@@ -16,7 +16,6 @@ public:
             result[i+j]+=(num1[i]-'0')* (num2[j]-'0');
            }
         }
-
         reverse(result.begin(),result.end());
        ///Carry 
         for(int i = n+m; i>0; i--){
@@ -28,17 +27,13 @@ public:
         while(first<=n+m && result[first]==0){
             first++;
         }
-
         if(first==n+m+1){
             return "0";
         }
         string ans = "";
-
         for(int i = first; i <= n+m; i++) {
             ans += to_string(result [i]);
         }
-
         return ans;
-       
     }
 };
